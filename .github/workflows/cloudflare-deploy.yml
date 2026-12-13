@@ -220,6 +220,6 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy <构建输出目录> --project-name=20241221zrf
+          command: pages deploy .open-next --project-name=20241221zrf
           packageManager: pnpm
           wranglerVersion: "4.60.0"
