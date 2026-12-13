@@ -222,7 +222,6 @@ jobs:
 
 
           echo "Pages 组装完成，输出目录内容："
-          ls -la .open-next/ | head -30
 
       - name: Deploy to Cloudflare
         uses: cloudflare/wrangler-action@v3
