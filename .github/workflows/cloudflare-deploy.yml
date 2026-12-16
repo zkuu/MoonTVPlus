@@ -215,19 +215,11 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-      - name: Prepare OpenNext output for Pages
-        run: |
-          # 1. 重命名 Worker 入口为 Pages 识别的 _worker.js
-          cp .open-next/worker.js .open-next/_worker.js
-
-
-          echo "Pages 组装完成，输出目录内容："
-
       - name: Deploy to Cloudflare
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy .open-next --project-name=20241221zrf
+          command: deploy
           packageManager: pnpm
           wranglerVersion: "4.60.0"
